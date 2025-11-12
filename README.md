@@ -7,7 +7,7 @@ mkdir todo-app && cd todo-app
 # 2. Init npm
 
 npm init -y
-npm install express multer
+npm install mongodb express multer
 
 # 3. Start
 
