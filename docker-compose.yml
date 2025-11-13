@@ -1,6 +1,16 @@
 version: "3.8"
 
 services:
+  my-app:
+    image: 244836489456.dkr.ecr.eu-north-1.amazonaws.com/todo-app:1.0
+    container_name: my-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+
   mongodb:
     image: mongo
     container_name: mongo
@@ -9,6 +19,8 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo-data:/data/db
 
   mongo-express:
     image: mongo-express
@@ -22,10 +34,5 @@ services:
     depends_on:
       - mongodb
 
-  todo-app:
-    image: todo-app:1.0
-    container_name: todo-app
-    ports:
-      - "3000:3000"
-    depends_on:
-      - mongodb
+volumes:
+  mongo-data:
