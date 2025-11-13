@@ -21,3 +21,11 @@ services:
       ME_CONFIG_MONGODB_SERVER: mongodb
     depends_on:
       - mongodb
+
+  todo-app:
+    image: todo-app:1.0
+    container_name: todo-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb

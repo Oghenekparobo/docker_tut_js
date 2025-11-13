@@ -10,7 +10,7 @@ const PORT = 3000;
 // Host = localhost  →  talks to the MongoDB container via the exposed port
 // Port = 27017      →  default MongoDB port
 // User / Pass       →  admin / password (the credentials you gave the container)
-const mongoUrl = "mongodb://admin:password@localhost:27017";
+const mongoUrl = "mongodb://admin:password@mongodb:27017";
 const dbName = "todos";
 let db;
 
